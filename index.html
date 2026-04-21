@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Finance App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="auth-page" class="auth-page">
+      <div class="auth-left">
+        <div class="brand-panel">
+          <div class="brand-mark">
+            <span>f</span>
+          </div>
+          <h1>finance</h1>
+          <p>
+            Keep track of your money with a clean dashboard built using HTML, CSS, and TypeScript.
+          </p>
+        </div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-card">
+          <h2 id="auth-title">Login</h2>
+          <p class="auth-subtitle">Manage your account and financial records.</p>
+
+          <form id="auth-form" class="auth-form">
+            <div class="form-group" id="full-name-group">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" placeholder="Enter your full name" />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Enter your email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="password-row">
+                <input type="password" id="password" placeholder="Enter your password" required />
+                <button type="button" id="toggle-password" class="ghost-btn small-btn">Show</button>
+              </div>
+            </div>
+
+            <button type="submit" id="auth-submit-btn" class="primary-btn full-btn">Login</button>
+            <p id="auth-message" class="auth-message"></p>
+          </form>
+
+          <p class="switch-row">
+            <span id="switch-text">Need to create an account?</span>
+            <button id="toggle-auth-mode" type="button" class="link-btn">Sign Up</button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard-page" class="dashboard hidden">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-top">
+          <div class="logo-row">
+            <div class="logo-circle">f</div>
+            <span class="logo-text">finance</span>
+          </div>
+          <button id="sidebar-toggle" class="ghost-btn icon-btn" type="button" aria-label="Minimize menu">☰</button>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-link active" data-view="overview-view" type="button">Overview</button>
+          <button class="nav-link" data-view="transactions-view" type="button">Transactions</button>
+          <button class="nav-link" data-view="budgets-view" type="button">Budgets</button>
+          <button class="nav-link" data-view="pots-view" type="button">Pots</button>
+          <button class="nav-link" data-view="bills-view" type="button">Recurring Bills</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button id="logout-btn" class="nav-link logout-link" type="button">Logout</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1 id="page-title">Overview</h1>
+            <p id="welcome-text">Welcome back</p>
+          </div>
+        </header>
+
+        <section id="overview-view" class="view active">
+          <div class="summary-grid">
+            <article class="summary-card dark-card">
+              <h3>Current Balance</h3>
+              <p id="current-balance">$0.00</p>
+            </article>
+            <article class="summary-card">
+              <h3>Income</h3>
+              <p id="income-total">$0.00</p>
+            </article>
+            <article class="summary-card">
+              <h3>Expenses</h3>
+              <p id="expense-total">$0.00</p>
+            </article>
+          </div>
+
+          <div class="content-grid two-col">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Pots</h2>
+                <button class="see-more-btn" type="button" data-view="pots-view">See Details</button>
+              </div>
+              <div id="overview-pots" class="mini-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Budgets</h2>
+                <button class="see-more-btn" type="button" data-view="budgets-view">See Details</button>
+              </div>
+              <div id="overview-budgets" class="mini-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Recent Transactions</h2>
+                <button class="see-more-btn" type="button" data-view="transactions-view">See Details</button>
+              </div>
+              <div id="overview-transactions" class="mini-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Recurring Bills Summary</h2>
+                <button class="see-more-btn" type="button" data-view="bills-view">See Details</button>
+              </div>
+              <div id="overview-bills" class="mini-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="transactions-view" class="view">
+          <div class="section-header split-header">
+            <div>
+              <h2>Transactions</h2>
+              <p>Add and manage your income and expenses.</p>
+            </div>
+          </div>
+
+          <div class="content-grid two-col uneven">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Add Transaction</h3>
+              </div>
+              <form id="transaction-form" class="stack-form">
+                <div class="form-group">
+                  <label for="transaction-name">Name</label>
+                  <input type="text" id="transaction-name" required placeholder="Salary, Rent, Shopping" />
+                </div>
+                <div class="form-group">
+                  <label for="transaction-amount">Amount</label>
+                  <input type="number" id="transaction-amount" min="0" step="0.01" required placeholder="0.00" />
+                </div>
+                <div class="form-group">
+                  <label for="transaction-type">Type</label>
+                  <select id="transaction-type">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="transaction-category">Category</label>
+                  <select id="transaction-category"></select>
+                </div>
+                <div class="form-group">
+                  <label for="transaction-date">Date</label>
+                  <input type="date" id="transaction-date" required />
+                </div>
+                <button type="submit" class="primary-btn">Save Transaction</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Search & Filter</h3>
+              </div>
+              <div class="toolbar-grid">
+                <div class="form-group">
+                  <label for="search-transaction">Search</label>
+                  <input type="text" id="search-transaction" placeholder="Search name" />
+                </div>
+                <div class="form-group">
+                  <label for="filter-category">Category</label>
+                  <select id="filter-category"></select>
+                </div>
+                <div class="form-group">
+                  <label for="sort-transactions">Sort</label>
+                  <select id="sort-transactions">
+                    <option value="latest">Latest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="highest">Highest Amount</option>
+                    <option value="lowest">Lowest Amount</option>
+                  </select>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="budgets-view" class="view">
+          <div class="content-grid two-col uneven">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Add Budget</h2>
+              </div>
+              <form id="budget-form" class="stack-form">
+                <div class="form-group">
+                  <label for="budget-category">Category</label>
+                  <select id="budget-category"></select>
+                </div>
+                <div class="form-group">
+                  <label for="budget-limit">Limit Amount</label>
+                  <input type="number" id="budget-limit" min="0" step="0.01" required placeholder="0.00" />
+                </div>
+                <button type="submit" class="primary-btn">Save Budget</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Budget Summary</h2>
+              </div>
+              <div id="budgets-list" class="cards-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="pots-view" class="view">
+          <div class="content-grid two-col uneven">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Create Pot</h2>
+              </div>
+              <form id="pot-form" class="stack-form">
+                <div class="form-group">
+                  <label for="pot-name">Pot Name</label>
+                  <input type="text" id="pot-name" required placeholder="Travel, School Fees" />
+                </div>
+                <div class="form-group">
+                  <label for="pot-target">Target Amount</label>
+                  <input type="number" id="pot-target" min="0" step="0.01" required placeholder="0.00" />
+                </div>
+                <div class="form-group">
+                  <label for="pot-color">Color</label>
+                  <input type="color" id="pot-color" value="#277C78" />
+                </div>
+                <button type="submit" class="primary-btn">Save Pot</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Pots</h2>
+              </div>
+              <div id="pots-list" class="cards-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="bills-view" class="view">
+          <div class="content-grid two-col uneven">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Add Recurring Bill</h2>
+              </div>
+              <form id="bill-form" class="stack-form">
+                <div class="form-group">
+                  <label for="bill-title">Title</label>
+                  <input type="text" id="bill-title" required placeholder="Electricity" />
+                </div>
+                <div class="form-group">
+                  <label for="bill-amount">Amount</label>
+                  <input type="number" id="bill-amount" min="0" step="0.01" required placeholder="0.00" />
+                </div>
+                <div class="form-group">
+                  <label for="bill-date">Due Date</label>
+                  <input type="date" id="bill-date" required />
+                </div>
+                <div class="form-group">
+                  <label for="bill-status">Status</label>
+                  <select id="bill-status">
+                    <option value="upcoming">Upcoming</option>
+                    <option value="paid">Paid</option>
+                    <option value="due-soon">Due Soon</option>
+                  </select>
+                </div>
+                <button type="submit" class="primary-btn">Save Bill</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Recurring Bills</h2>
+              </div>
+              <div id="bills-list" class="cards-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>
